@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic per-service eth0 traffic ledger snapshot (every 20s)
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=20s
+AccuracySec=3s
+Unit=cloud-traffic-ledger.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,22 @@
+[Unit]
+Description=Kata Cloud Monitor Traffic & Cost Dashboard
+After=network-online.target easytier.service vnstat.service
+Wants=network-online.target vnstat.service
+
+[Service]
+Type=simple
+User=traffic-dash
+Group=traffic-dash
+WorkingDirectory=/opt/kata-cloud-monitor
+EnvironmentFile=-/etc/kata-cloud-monitor/monitor.env
+ExecStart=/usr/bin/python3 /opt/kata-cloud-monitor/src/server.py
+Restart=always
+RestartSec=3
+MemoryMax=64M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

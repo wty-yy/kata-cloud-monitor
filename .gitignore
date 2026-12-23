@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / JS
+node_modules/
+
+# Environment & local configuration
+.env
+.env.*
+!.env.example
+config/host_aliases.json
+*.local.json
+
+# Runtime state, ledgers, logs, backups
+data/
+logs/
+backups/
+*.log
+*.pid
+*.bak
+*.bak.*
+service_ledger.json
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

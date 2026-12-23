@@ -1,0 +1,71 @@
+#!/usr/sbin/nft -f
+# Read-only per-service eth0 PUBLIC traffic accounting table.
+# Separate from firewall filter tables so ACL reloads never wipe traffic counters.
+# Priority 10 runs AFTER filter (0), so dropped/rejected packets are NOT counted.
+# Private/VPC & cloud-internal (100.64.0.0/10, e.g. metadata/APT mirror/DNS)
+# traffic is separated into `vpc-internal` (FREE) so billable buckets only count
+# real public internet egress.
+
+add table inet cloud_traffic_acct
+flush table inet cloud_traffic_acct
+
+table inet cloud_traffic_acct {
+    set non_public_v4 {
+        type ipv4_addr
+        flags interval
+        elements = {
+            10.0.0.0/8,
+            100.64.0.0/10,
+            127.0.0.0/8,
+            169.254.0.0/16,
+            172.16.0.0/12,
+            192.168.0.0/16,
+            224.0.0.0/4
+        }
+    }
+
+    chain egress_eth0 {
+        type filter hook output priority 10; policy accept;
+        oifname != "eth0" return
+
+        # 0. Cloud VPC / RFC 6598 internal traffic (FREE, excluded from billable egress)
+        ip daddr @non_public_v4 counter return comment "svc:vpc-internal:tx"
+
+        # 1. RustDesk Relay (hbbr)
+        tcp sport { 21117, 21119 } counter return comment "svc:rustdesk-hbbr:tx"
+        # 2. RustDesk Signaling/ID (hbbs)
+        tcp sport { 21115, 21116, 21118 } counter return comment "svc:rustdesk-hbbs:tx"
+        udp sport 21116 counter return comment "svc:rustdesk-hbbs:tx"
+        # 3. Standalone Xray Intranet Gateway (dedicated UID catches eth0 replies)
+        meta skuid "xray-intranet" counter return comment "svc:xray-intranet:tx"
+        # 4. EasyTier Hub (cgroupv2 catches dynamic P2P UDP + port fallbacks)
+        socket cgroupv2 level 2 "system.slice/easytier.service" counter return comment "svc:easytier:tx"
+        tcp sport { 11010, 11012 } counter return comment "svc:easytier:tx"
+        udp sport 11010 counter return comment "svc:easytier:tx"
+        tcp dport { 11010, 11012 } counter return comment "svc:easytier:tx"
+        udp dport 11010 counter return comment "svc:easytier:tx"
+        # 5. SSH Management
+        tcp sport 22 counter return comment "svc:ssh:tx"
+        # 6. All remaining PUBLIC eth0 egress
+        counter comment "svc:other:tx"
+    }
+
+    chain ingress_eth0 {
+        type filter hook input priority 10; policy accept;
+        iifname != "eth0" return
+
+        ip saddr @non_public_v4 counter return comment "svc:vpc-internal:rx"
+
+        tcp dport { 21117, 21119 } counter return comment "svc:rustdesk-hbbr:rx"
+        tcp dport { 21115, 21116, 21118 } counter return comment "svc:rustdesk-hbbs:rx"
+        udp dport 21116 counter return comment "svc:rustdesk-hbbs:rx"
+        tcp dport 24443 counter return comment "svc:xray-intranet:rx"
+        socket cgroupv2 level 2 "system.slice/easytier.service" counter return comment "svc:easytier:rx"
+        tcp dport { 11010, 11012 } counter return comment "svc:easytier:rx"
+        udp dport 11010 counter return comment "svc:easytier:rx"
+        tcp sport { 11010, 11012 } counter return comment "svc:easytier:rx"
+        udp sport 11010 counter return comment "svc:easytier:rx"
+        tcp dport 22 counter return comment "svc:ssh:rx"
+        counter comment "svc:other:rx"
+    }
+}

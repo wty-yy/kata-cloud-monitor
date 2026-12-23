@@ -1,0 +1,14 @@
+[Unit]
+Description=Kata Cloud Monitor Per-Service eth0 Traffic Accounting (nftables)
+After=network-online.target easytier.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/cloud-traffic-acct.nft
+ExecReload=/usr/sbin/nft -f /etc/nftables.d/cloud-traffic-acct.nft
+ExecStop=/usr/sbin/nft delete table inet cloud_traffic_acct
+
+[Install]
+WantedBy=multi-user.target
