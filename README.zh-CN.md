@@ -2,9 +2,15 @@
   <h1>Kata Cloud Monitor</h1>
   <p><strong>零依赖 Python 3 云服务器公网流量监控看板、nftables 按服务计费账本与组网节点遥测面板</strong></p>
   <p><a href="README.md">🌎 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<strong>🇨🇳 中文</strong></p>
+  <p>
+    <a href="https://github.com/wty-yy/kata-portal"><img src="https://img.shields.io/badge/Kata_AI_Tool_Stack-kata--portal-2563EB?style=flat-square&logo=stackblitz&logoColor=white" alt="Kata AI Tool Stack"></a>
+    <img src="https://img.shields.io/badge/OS-Linux-334155?style=flat-square&logo=linux&logoColor=white" alt="支持系统：Linux">
+    <img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16A34A?style=flat-square" alt="MIT 许可证"></a>
+  </p>
 </div>
 
-该仓库属于 **Kata AI Tool Stack**（统一主面板见 [kata-portal](https://github.com/wty-yy/kata-portal)），提供零第三方依赖的 Python 3 HTTP 服务、内核 `nftables` 按服务流量账本、终端摘要 CLI 与中英双语响应式网页看板，用于按使用流量监控云服务器公网出站、剔除免费内网/VPC 流量、按服务归因费用并展示 EasyTier 组网节点状态。
+该仓库属于 **Kata AI Tool Stack**，提供零第三方依赖的 Python 3 HTTP 服务、内核 `nftables` 按服务流量账本、终端摘要 CLI 与中英双语响应式网页看板，用于按使用流量监控云服务器公网出站、剔除免费内网/VPC 流量、按服务归因费用并展示 EasyTier 组网节点状态。
 
 ## 界面预览
 
