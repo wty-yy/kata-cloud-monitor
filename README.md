@@ -97,17 +97,6 @@ Configure the server, ledger collector, and CLI through environment variables (s
 
 HTTP endpoints: `GET /` (web dashboard), `GET /api/stats` (full telemetry JSON snapshot), and `GET /healthz` (`200 ok`).
 
-## Testing
-
-```bash
-# Syntax-check Python modules and run Python unit tests
-python3 -m py_compile src/server.py src/ledger.py src/cli.py
-python3 -m unittest discover -s tests -p "test_*.py" -v
-
-# Run bilingual i18n parity and toggle structure tests (Node.js 22+)
-node --test tests/test_i18n.mjs
-```
-
 ---
 
 Part of the **Kata AI Stack** — see [kata-portal](https://github.com/wty-yy/kata-portal) for the full suite overview.

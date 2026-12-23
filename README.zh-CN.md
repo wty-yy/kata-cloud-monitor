@@ -97,17 +97,6 @@ sudo systemctl enable --now cloud-traffic-acct.service cloud-traffic-ledger.time
 
 HTTP 接口：`GET /`（网页看板）、`GET /api/stats`（完整遥测 JSON 快照）与 `GET /healthz`（`200 ok`）。
 
-## 测试与校验
-
-```bash
-# 校验 Python 模块语法并运行 Python 单元测试
-python3 -m py_compile src/server.py src/ledger.py src/cli.py
-python3 -m unittest discover -s tests -p "test_*.py" -v
-
-# 运行双语字典一致性与单按钮切换结构测试（Node.js 22+）
-node --test tests/test_i18n.mjs
-```
-
 ---
 
 属于 **Kata AI Stack** 工具栈 — 完整套件总览见 [kata-portal](https://github.com/wty-yy/kata-portal)。
