@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Kata Cloud Monitor</h1>
-  <p><strong>零依赖 Python 3 云服务器公网流量监控看板、nftables 按服务计费账本与组网节点遥测面板</strong></p>
+  <p><strong>按量计费云服务器公网出站监控看板，内置 nftables 按服务计费账本与 EasyTier 组网节点遥测</strong></p>
   <p><a href="README.md">🌎 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<strong>🇨🇳 中文</strong></p>
   <p>
     <a href="https://github.com/wty-yy/kata-portal"><img src="https://img.shields.io/badge/Kata_AI_Tool_Stack-kata--portal-2563EB?style=flat-square&logo=stackblitz&logoColor=white" alt="Kata AI Tool Stack"></a>

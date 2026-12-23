@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Kata Cloud Monitor</h1>
-  <p><strong>Zero-dependency Python 3 web dashboard and nftables ledger for pay-as-you-go cloud public egress, per-service cost attribution, and mesh peer telemetry</strong></p>
+  <p><strong>Pay-as-you-go cloud public egress dashboard with nftables per-service cost ledger and EasyTier mesh peer telemetry</strong></p>
   <p><strong>🌎 English</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.zh-CN.md">🇨🇳 中文</a></p>
   <p>
     <a href="https://github.com/wty-yy/kata-portal"><img src="https://img.shields.io/badge/Kata_AI_Tool_Stack-kata--portal-2563EB?style=flat-square&logo=stackblitz&logoColor=white" alt="Kata AI Tool Stack"></a>
