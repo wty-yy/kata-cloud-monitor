@@ -4,7 +4,7 @@
   <p><a href="README.md">🌎 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<strong>🇨🇳 中文</strong></p>
 </div>
 
-该仓库属于 `kata-*` AI 工具栈，提供零第三方依赖的 Python 3 HTTP 服务、内核 `nftables` 按服务流量账本、终端摘要 CLI 与中英双语响应式网页看板，用于按使用流量监控云服务器公网出站、剔除免费内网/VPC 流量、按服务归因费用并展示 EasyTier 组网节点状态。
+该仓库属于 **Kata AI Tool Stack**（统一主面板见 [kata-portal](https://github.com/wty-yy/kata-portal)），提供零第三方依赖的 Python 3 HTTP 服务、内核 `nftables` 按服务流量账本、终端摘要 CLI 与中英双语响应式网页看板，用于按使用流量监控云服务器公网出站、剔除免费内网/VPC 流量、按服务归因费用并展示 EasyTier 组网节点状态。
 
 ## 界面预览
 
@@ -99,4 +99,4 @@ HTTP 接口：`GET /`（网页看板）、`GET /api/stats`（完整遥测 JSON �
 
 ---
 
-属于 **Kata AI Stack** 工具栈 — 完整套件总览见 [kata-portal](https://github.com/wty-yy/kata-portal)。
+属于 **Kata AI Tool Stack** — 完整工具栈与统一主面板见 [kata-portal](https://github.com/wty-yy/kata-portal)。

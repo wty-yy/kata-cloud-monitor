@@ -4,7 +4,7 @@
   <p><strong>🌎 English</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.zh-CN.md">🇨🇳 中文</a></p>
 </div>
 
-Part of the `kata-*` AI tool stack, this repository provides a zero-dependency Python 3 HTTP server, kernel `nftables` traffic ledger, terminal CLI, and bilingual responsive web dashboard for tracking pay-as-you-go cloud public egress, excluding free private/VPC traffic, attributing billable bandwidth by service, and monitoring EasyTier mesh peers.
+Part of the **Kata AI Tool Stack** (unified portal: [kata-portal](https://github.com/wty-yy/kata-portal)), this repository provides a zero-dependency Python 3 HTTP server, kernel `nftables` traffic ledger, terminal CLI, and bilingual responsive web dashboard for tracking pay-as-you-go cloud public egress, excluding free private/VPC traffic, attributing billable bandwidth by service, and monitoring EasyTier mesh peers.
 
 ## Preview
 
@@ -99,4 +99,4 @@ HTTP endpoints: `GET /` (web dashboard), `GET /api/stats` (full telemetry JSON s
 
 ---
 
-Part of the **Kata AI Stack** — see [kata-portal](https://github.com/wty-yy/kata-portal) for the full suite overview.
+Part of the **Kata AI Tool Stack** — see the unified portal [kata-portal](https://github.com/wty-yy/kata-portal) for the full suite.
